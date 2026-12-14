@@ -4,4 +4,8 @@ obj/
 riderModule.iml
 /_ReSharper.Caches/
 # Project exclude paths
-/MarathonTimeCurve/wwwroot/lib/bootstrap/dist/
+/.idea/
+/MarathonPaceLabel/wwwroot/lib/bootstrap/dist/**/*.css
+!/MarathonPaceLabel/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css
+/MarathonPaceLabel/wwwroot/lib/bootstrap/dist/**/*.js
+/MarathonPaceLabel/wwwroot/lib/bootstrap/dist/**/*.map
