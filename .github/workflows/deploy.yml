@@ -29,7 +29,10 @@ jobs:
 
       - name: Prepare GitHub Pages files
         run: |
-          sed -i 's|<base href="/" />|<base href="/MarathonTimeCurve/" />|' publish/wwwroot/index.html
+          REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
+          BASE_HREF="/${REPOSITORY_NAME}/"
+          sed -i "s|<base href=\"/\" />|<base href=\"${BASE_HREF}\" />|" publish/wwwroot/index.html
+          grep -Fq "<base href=\"${BASE_HREF}\" />" publish/wwwroot/index.html
           cp publish/wwwroot/index.html publish/wwwroot/404.html
           touch publish/wwwroot/.nojekyll
 
