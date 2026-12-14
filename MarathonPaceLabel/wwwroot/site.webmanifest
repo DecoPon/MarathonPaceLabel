@@ -1,0 +1,21 @@
+{
+  "name": "Marathon Pace Label Maker",
+  "short_name": "Pace Label",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f3ed",
+  "theme_color": "#152522",
+  "icons": [
+    {
+      "src": "icon-192-runner.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512-runner.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
