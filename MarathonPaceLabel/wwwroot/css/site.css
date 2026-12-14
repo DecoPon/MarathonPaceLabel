@@ -163,7 +163,7 @@ button { cursor: pointer; }
 .preview-stage { display: flex; justify-content: center; padding: 20px; background: #e9ede5; }
 .wrist-card {
     width: 50mm;
-    height: 127mm;
+    height: 160mm;
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
@@ -191,6 +191,7 @@ button { cursor: pointer; }
 .wrist-split > strong { color: #172d22; font-size: inherit; font-weight: 700; }
 .wrist-split > strong, .wrist-split > small { text-align: right; }
 .wrist-split > small { color: #66776a; font-size: inherit; font-weight: 700; }
+.wrist-reserve { flex: 0 0 30mm; }
 .export-source { display: none; }
 .export-error { flex-basis: 100%; color: #a23c32; font-size: 11px; }
 .empty-sheet { min-height: 390px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px; background: linear-gradient(145deg, #f8faf5, #eef2e9); }
@@ -224,10 +225,8 @@ button { cursor: pointer; }
     .page-footer { font-size: 7px; }
 }
 
-.paper-a4 { --paper-width: 210mm; --paper-height: 297mm; --paper-columns: 4; --paper-rows: 2; }
-.paper-a3 { --paper-width: 297mm; --paper-height: 420mm; --paper-columns: 5; --paper-rows: 3; }
-.paper-letter { --paper-width: 216mm; --paper-height: 279mm; --paper-columns: 4; --paper-rows: 2; }
-.paper-photo-l { --paper-width: 89mm; --paper-height: 127mm; --paper-columns: 1; --paper-rows: 1; }
+.paper-a4 { --paper-width: 210mm; --paper-height: 297mm; --paper-columns: 4; --paper-rows: 1; }
+.paper-a3 { --paper-width: 297mm; --paper-height: 420mm; --paper-columns: 5; --paper-rows: 2; }
 
 .file-export {
     display: block !important;
@@ -245,7 +244,7 @@ button { cursor: pointer; }
     height: 100%;
     display: grid;
     grid-template-columns: repeat(var(--paper-columns), 50mm);
-    grid-template-rows: repeat(var(--paper-rows), 127mm);
+    grid-template-rows: repeat(var(--paper-rows), 160mm);
     gap: 2mm;
     justify-content: center;
     align-content: center;
@@ -253,7 +252,7 @@ button { cursor: pointer; }
 
 .file-export .wrist-card {
     width: 50mm;
-    height: 127mm;
+    height: 160mm;
     border: .25mm solid #233d2e;
     border-radius: 1.5mm;
     box-shadow: none;

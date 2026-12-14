@@ -95,14 +95,12 @@
                     </label>
 
                     <label class="field field-wide">
-                        <span class="field-label">Print paper</span>
+                        <span class="field-label">Paper size</span>
                         <select @bind="selectedPaper">
-                            <option value="@PrintPaper.A4">A4 · 210 × 297 mm</option>
-                            <option value="@PrintPaper.A3">A3 · 297 × 420 mm</option>
-                            <option value="@PrintPaper.Letter">Letter · 216 × 279 mm</option>
-                            <option value="@PrintPaper.PhotoL">Photo L · 89 × 127 mm</option>
+                            <option value="@PaperSize.A4">A4 · 210 × 297 mm</option>
+                            <option value="@PaperSize.A3">A3 · 297 × 420 mm</option>
                         </select>
-                        <span class="field-hint">Each wrist card is 50 × 127 mm · @CardsPerSheet per sheet</span>
+                        <span class="field-hint">Each wrist card is 50 × 160 mm · @CardsPerSheet per sheet</span>
                     </label>
                 </div>
 
@@ -177,7 +175,7 @@
             {
                 <section class="preview-panel" aria-label="Race card preview">
                     <div class="sheet-toolbar">
-                        <span><span class="status-dot"></span> 50 × 127 MM WRIST CARD</span>
+                        <span><span class="status-dot"></span> 50 × 160 MM WRIST CARD</span>
                         <span>@CardsPerSheet ON @PaperLabel</span>
                     </div>
                     <div class="preview-stage">
@@ -203,6 +201,7 @@
                                     </div>
                                 }
                             </div>
+                            <div class="wrist-reserve" aria-hidden="true"></div>
                         </article>
                     </div>
                 </section>
@@ -232,6 +231,7 @@
                                         </div>
                                     }
                                 </div>
+                                <div class="wrist-reserve" aria-hidden="true"></div>
                             </article>
                         }
                     </div>
@@ -264,7 +264,7 @@
     private CalculationMode calculationMode = CalculationMode.GoalTime;
     private RaceDistancePreset distancePreset = RaceDistancePreset.Marathon;
     private SplitMode splitMode = SplitMode.Even;
-    private PrintPaper selectedPaper = PrintPaper.A4;
+    private PaperSize selectedPaper = PaperSize.A4;
     private bool isExporting;
     private string? exportError;
     private readonly List<PaceSegment> customSegments =
@@ -286,42 +286,32 @@
     private int CardsPerSheet => PaperColumns * PaperRows;
     private int PaperColumns => selectedPaper switch
     {
-        PrintPaper.A3 => 5,
-        PrintPaper.PhotoL => 1,
+        PaperSize.A3 => 5,
         _ => 4
     };
     private int PaperRows => selectedPaper switch
     {
-        PrintPaper.A3 => 3,
-        PrintPaper.PhotoL => 1,
-        _ => 2
+        PaperSize.A3 => 2,
+        _ => 1
     };
     private double PaperWidthMm => selectedPaper switch
     {
-        PrintPaper.A3 => 297,
-        PrintPaper.Letter => 216,
-        PrintPaper.PhotoL => 89,
+        PaperSize.A3 => 297,
         _ => 210
     };
     private double PaperHeightMm => selectedPaper switch
     {
-        PrintPaper.A3 => 420,
-        PrintPaper.Letter => 279,
-        PrintPaper.PhotoL => 127,
+        PaperSize.A3 => 420,
         _ => 297
     };
     private string PaperLabel => selectedPaper switch
     {
-        PrintPaper.A3 => "A3",
-        PrintPaper.Letter => "LETTER",
-        PrintPaper.PhotoL => "PHOTO L",
+        PaperSize.A3 => "A3",
         _ => "A4"
     };
     private string PaperLayoutClass => selectedPaper switch
     {
-        PrintPaper.A3 => "paper-a3",
-        PrintPaper.Letter => "paper-letter",
-        PrintPaper.PhotoL => "paper-photo-l",
+        PaperSize.A3 => "paper-a3",
         _ => "paper-a4"
     };
 
@@ -563,12 +553,10 @@
         Custom
     }
 
-    private enum PrintPaper
+    private enum PaperSize
     {
         A4,
-        A3,
-        Letter,
-        PhotoL
+        A3
     }
 
     private sealed class PaceSegment
