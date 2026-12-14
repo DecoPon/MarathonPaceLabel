@@ -7,8 +7,8 @@
 <div class="workspace">
     <header class="app-header">
         <a class="brand" href="/" aria-label="Pace Curve home">
-            <span class="brand-mark">PC</span>
-            <span>PACE<span class="brand-light">CURVE</span></span>
+            <span class="brand-mark">M</span>
+            <span>MARATHON<span class="brand-light"> PACE LABEL MAKER</span></span>
         </a>
         <span class="header-note">YOUR RACE, YOUR RHYTHM</span>
     </header>
@@ -155,10 +155,21 @@
                 }
 
                 <div class="builder-actions">
-                    <button class="print-button" type="button" disabled="@(!CanPrint)" @onclick="PrintPlan">
-                        <span aria-hidden="true">↗</span> Print race card
+                    <button class="action-button" type="button" disabled="@(!CanExport || isExporting)" @onclick='() => SavePlan("pdf")'>
+                        Save PDF
                     </button>
-                    <span class="print-hint">Cards are centered and packed to fit</span>
+                    <button class="action-button" type="button" disabled="@(!CanExport || isExporting)" @onclick='() => SavePlan("jpeg")'>
+                        Save JPEG
+                    </button>
+                    <span class="export-hint">Cards are centered and packed to fit</span>
+                    @if (isExporting)
+                    {
+                        <span class="export-hint" role="status">Preparing your download...</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(exportError))
+                    {
+                        <span class="export-error" role="alert">@exportError</span>
+                    }
                 </div>
             </section>
 
@@ -195,8 +206,8 @@
                         </article>
                     </div>
                 </section>
-                <section class="print-document @PaperPageClass" aria-label="Printable wrist cards">
-                    <div class="print-grid">
+                <section class="export-source @PaperLayoutClass" aria-label="Race card export layout">
+                    <div class="export-grid">
                         @for (var copy = 0; copy < CardsPerSheet; copy++)
                         {
                             <article class="wrist-card" @key="copy">
@@ -254,6 +265,8 @@
     private RaceDistancePreset distancePreset = RaceDistancePreset.Marathon;
     private SplitMode splitMode = SplitMode.Even;
     private PrintPaper selectedPaper = PrintPaper.A4;
+    private bool isExporting;
+    private string? exportError;
     private readonly List<PaceSegment> customSegments =
     [
         new PaceSegment { Id = 1, FromKm = 0m, ToKm = 5m, PaceText = "5:00" },
@@ -268,7 +281,7 @@
         _ => 42.195m
     };
     private int GoalTimeSeconds => TryGetGoalTimeSeconds(out var seconds, out _) ? seconds : 0;
-    private bool CanPrint => TryBuildPlan(out _, out _);
+    private bool CanExport => TryBuildPlan(out _, out _);
     private bool CanAddSegment => customSegments.Count == 0 || customSegments.Max(segment => segment.ToKm) < DistanceKm;
     private int CardsPerSheet => PaperColumns * PaperRows;
     private int PaperColumns => selectedPaper switch
@@ -283,6 +296,20 @@
         PrintPaper.PhotoL => 1,
         _ => 2
     };
+    private double PaperWidthMm => selectedPaper switch
+    {
+        PrintPaper.A3 => 297,
+        PrintPaper.Letter => 216,
+        PrintPaper.PhotoL => 89,
+        _ => 210
+    };
+    private double PaperHeightMm => selectedPaper switch
+    {
+        PrintPaper.A3 => 420,
+        PrintPaper.Letter => 279,
+        PrintPaper.PhotoL => 127,
+        _ => 297
+    };
     private string PaperLabel => selectedPaper switch
     {
         PrintPaper.A3 => "A3",
@@ -290,7 +317,7 @@
         PrintPaper.PhotoL => "PHOTO L",
         _ => "A4"
     };
-    private string PaperPageClass => selectedPaper switch
+    private string PaperLayoutClass => selectedPaper switch
     {
         PrintPaper.A3 => "paper-a3",
         PrintPaper.Letter => "paper-letter",
@@ -312,7 +339,28 @@
 
     private void RemoveSegment(int id) => customSegments.RemoveAll(segment => segment.Id == id);
 
-    private async Task PrintPlan() => await JS.InvokeVoidAsync("window.print");
+    private async Task SavePlan(string format)
+    {
+        exportError = null;
+        isExporting = true;
+        try
+        {
+            await JS.InvokeVoidAsync(
+                "raceCardExport.save",
+                format,
+                cardTitle,
+                PaperWidthMm,
+                PaperHeightMm);
+        }
+        catch (JSException exception)
+        {
+            exportError = $"Could not save the race card: {exception.Message}";
+        }
+        finally
+        {
+            isExporting = false;
+        }
+    }
 
     private bool TryGetGoalTimeSeconds(out int seconds, out string error)
     {
