@@ -100,7 +100,7 @@
                             <option value="@PaperSize.A4">A4 · 210 × 297 mm</option>
                             <option value="@PaperSize.A3">A3 · 297 × 420 mm</option>
                         </select>
-                        <span class="field-hint">Each wrist card is 50 × 160 mm · @CardsPerSheet per sheet</span>
+                        <span class="field-hint">Each wrist card is 50 × 230 mm · @CardsPerSheet per sheet</span>
                     </label>
                 </div>
 
@@ -175,7 +175,7 @@
             {
                 <section class="preview-panel" aria-label="Race card preview">
                     <div class="sheet-toolbar">
-                        <span><span class="status-dot"></span> 50 × 160 MM WRIST CARD</span>
+                        <span><span class="status-dot"></span> 50 × 230 MM WRIST CARD</span>
                         <span>@CardsPerSheet ON @PaperLabel</span>
                     </div>
                     <div class="preview-stage">
@@ -201,7 +201,7 @@
                                     </div>
                                 }
                             </div>
-                            <div class="wrist-reserve" aria-hidden="true"></div>
+                            <div class="wrist-reserve"><span>約20mm つなぎしろ</span></div>
                         </article>
                     </div>
                 </section>
@@ -231,7 +231,7 @@
                                         </div>
                                     }
                                 </div>
-                                <div class="wrist-reserve" aria-hidden="true"></div>
+                                <div class="wrist-reserve"><span>約20mm つなぎしろ</span></div>
                             </article>
                         }
                     </div>
@@ -291,7 +291,6 @@
     };
     private int PaperRows => selectedPaper switch
     {
-        PaperSize.A3 => 2,
         _ => 1
     };
     private double PaperWidthMm => selectedPaper switch

@@ -163,7 +163,7 @@ button { cursor: pointer; }
 .preview-stage { display: flex; justify-content: center; padding: 20px; background: #e9ede5; }
 .wrist-card {
     width: 50mm;
-    height: 160mm;
+    height: 230mm;
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
@@ -191,7 +191,8 @@ button { cursor: pointer; }
 .wrist-split > strong { color: #172d22; font-size: inherit; font-weight: 700; }
 .wrist-split > strong, .wrist-split > small { text-align: right; }
 .wrist-split > small { color: #66776a; font-size: inherit; font-weight: 700; }
-.wrist-reserve { flex: 0 0 30mm; }
+.wrist-reserve { flex: 0 0 20mm; min-height: 20mm; display: flex; align-items: center; justify-content: center; border-top: .25mm dashed #aab7ae; background: repeating-linear-gradient(135deg, #f5f7f1 0, #f5f7f1 2mm, #edf1e8 2mm, #edf1e8 4mm); color: #65766b; text-align: center; }
+.wrist-reserve span { font-family: 'DM Mono', monospace; font-size: 6pt; font-weight: 700; letter-spacing: .04em; }
 .export-source { display: none; }
 .export-error { flex-basis: 100%; color: #a23c32; font-size: 11px; }
 .empty-sheet { min-height: 390px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px; background: linear-gradient(145deg, #f8faf5, #eef2e9); }
@@ -226,7 +227,7 @@ button { cursor: pointer; }
 }
 
 .paper-a4 { --paper-width: 210mm; --paper-height: 297mm; --paper-columns: 4; --paper-rows: 1; }
-.paper-a3 { --paper-width: 297mm; --paper-height: 420mm; --paper-columns: 5; --paper-rows: 2; }
+.paper-a3 { --paper-width: 297mm; --paper-height: 420mm; --paper-columns: 5; --paper-rows: 1; }
 
 .file-export {
     display: block !important;
@@ -244,7 +245,7 @@ button { cursor: pointer; }
     height: 100%;
     display: grid;
     grid-template-columns: repeat(var(--paper-columns), 50mm);
-    grid-template-rows: repeat(var(--paper-rows), 160mm);
+    grid-template-rows: repeat(var(--paper-rows), 230mm);
     gap: 2mm;
     justify-content: center;
     align-content: center;
@@ -252,7 +253,7 @@ button { cursor: pointer; }
 
 .file-export .wrist-card {
     width: 50mm;
-    height: 160mm;
+    height: 230mm;
     border: .25mm solid #233d2e;
     border-radius: 1.5mm;
     box-shadow: none;
